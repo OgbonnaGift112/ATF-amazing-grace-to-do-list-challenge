@@ -294,12 +294,12 @@ def render_empty_state():
     )
 
 
-def render_statistics(user, lists):
+def render_statistics(items_by_list):
     """Calculate and display task totals and overall completion."""
     all_items = []
 
-    for todo_list in lists:
-        all_items.extend(get_list_items(user, todo_list["id"]))
+    for items in items_by_list.values():
+        all_items.extend(items)
 
     total = len(all_items)
     completed = sum(item["is_done"] for item in all_items)
@@ -386,13 +386,13 @@ def render_task_editor(user, item):
             st.warning("Task title cannot be empty.")
             return
 
-        update_item(user, item_id, new_title, new_notes)
-        st.session_state.pop("editing_item", None)
-        st.rerun()
-
-    if cancel_clicked:
-        st.session_state.pop("editing_item", None)
-        st.rerun()
+        try:
+            update_item(user, item_id, new_title, new_notes)
+            st.session_state.pop("editing_item", None)
+            st.success("Task updated successfully!")
+            st.rerun()
+        except Exception as error:
+            st.error(f"Could not update task: {error}")
 
 
 def render_task_delete_confirmation(user, item_id):
@@ -406,9 +406,15 @@ def render_task_delete_confirmation(user, item_id):
             key=f"confirm_delete_{item_id}",
             use_container_width=True,
         ):
-            delete_item(user, item_id)
-            st.session_state.pop("delete_item", None)
-            st.rerun()
+            try:
+                delete_item(user, item_id)
+                st.session_state.pop("delete_item", None)
+                st.success("Task deleted successfully!")
+                st.rerun()
+            except Exception as error:
+                st.error(f"Could not delete task: {error}")
+            except Exception as error:
+                st.error(f"Could not delete task: {error}")
 
     with no_col:
         if st.button(
@@ -436,8 +442,11 @@ def render_task(user, item):
         )
 
     if checked != item["is_done"]:
-        toggle_item_done(user, item_id, checked)
-        st.rerun()
+        try:
+            toggle_item_done(user, item_id, checked)
+            st.rerun()
+        except Exception as error:
+            st.error(f"Could not update task status: {error}")
 
     with title_col:
         title_class = "completed-task" if item["is_done"] else "task-title"
@@ -496,8 +505,12 @@ def render_add_task_form(user, list_id):
         st.warning("Enter a task title first.")
         return
 
-    add_item(user, list_id, title, notes)
-    st.rerun()
+    try:
+        add_item(user, list_id, title, notes)
+        st.success("Task added successfully!")
+        st.rerun()
+    except Exception as error:
+        st.error(f"Could not add task: {error}")
 
 
 # ---------------------------------------------------------------------------
@@ -508,7 +521,7 @@ def render_list_settings(user, todo_list):
     """Render rename and delete controls for a task list."""
     list_id = todo_list["id"]
 
-    with st.expander("List settings"):
+    with st.popover("⚙️ List settings"):
         with st.form(f"rename_{list_id}"):
             new_title = st.text_input(
                 "Rename list",
@@ -520,8 +533,12 @@ def render_list_settings(user, todo_list):
             if not new_title.strip():
                 st.warning("List name cannot be empty.")
             else:
-                rename_list(user, list_id, new_title)
-                st.rerun()
+                try:
+                    rename_list(user, list_id, new_title)
+                    st.success("List renamed successfully!")
+                    st.rerun()
+                except Exception as error:
+                    st.error(f"Could not rename list: {error}")
 
         confirmed = st.checkbox(
             "I understand that deleting this list removes its tasks.",
@@ -534,14 +551,17 @@ def render_list_settings(user, todo_list):
             disabled=not confirmed,
             type="secondary",
         ):
-            delete_list(user, list_id)
-            st.rerun()
+            try:
+                delete_list(user, list_id)
+                st.success("List deleted successfully!")
+                st.rerun()
+            except Exception as error:
+                st.error(f"Could not delete list: {error}")
 
 
-def render_list(user, todo_list):
+def render_list(user, todo_list, items):
     """Render a list, its progress, tasks, and list controls."""
     list_id = todo_list["id"]
-    items = get_list_items(user, list_id)
 
     total = len(items)
     completed = sum(item["is_done"] for item in items)
@@ -584,15 +604,17 @@ def render_todo_dashboard(user: dict):
 
     try:
         lists = get_user_lists(user)
+
+        items_by_list = {
+            todo_list["id"]: get_list_items(user, todo_list["id"])
+            for todo_list in lists
+        }
+
     except Exception as error:
-        st.error(f"Unable to load your lists: {error}")
+        st.error(f"Unable to load your workspace: {error}")
         return
 
-    try:
-        render_statistics(user, lists)
-    except Exception as error:
-        st.error(f"Unable to load task statistics: {error}")
-        return
+    render_statistics(items_by_list)
 
     st.write("")
     render_create_list(user)
@@ -613,4 +635,8 @@ def render_todo_dashboard(user: dict):
         return
 
     for todo_list in lists:
-        render_list(user, todo_list)
+        render_list(
+            user,
+            todo_list,
+            items_by_list[todo_list["id"]],
+        )
