@@ -214,7 +214,7 @@ Automated tests and manual functional tests should be completed before final sub
 
 The application is intended for deployment on a publicly accessible HTTPS hosting platform.
 
-**Hosting platform:** To be confirmed.
+**Hosting platform:** Streamlit Community Cloud
 
 **Live application URL:** https://atf-amazing-grace-to-do-list.streamlit.app
 
