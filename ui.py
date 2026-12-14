@@ -22,234 +22,137 @@ from database import (
 # ---------------------------------------------------------------------------
 
 def render_styles():
-    """Apply the dashboard's shared visual styles."""
+    """Apply responsive layout styles that automatically adapt to Light, Dark, and System themes."""
     st.markdown(
         """
         <style>
-        /* ---------- PAGE ---------- */
-        .stApp {
-            background: #F3F5F8;
-            color: #263445;
-            font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
-        }
-
+        /* ---------- LAYOUT & SPACING ---------- */
         .main .block-container {
-            max-width: 1180px;
-            padding: 2rem 2.5rem 4rem;
+            max-width: 1140px;
+            padding: 1.5rem 2rem 3.5rem;
         }
-
         h1, h2, h3 {
-            color: #263445;
+            color: var(--text-color);
             font-weight: 700;
-            letter-spacing: -0.5px;
+            letter-spacing: -0.4px;
         }
 
-        p { color: #536273; }
-
-        /* ---------- SIDEBAR ---------- */
-        [data-testid="stSidebar"] {
-            background: #FFFFFF;
-            border-right: 1px solid #DCE2E9;
+        /* ---------- COMPACT HERO BAR ---------- */
+        .hero-card {
+            background: var(--secondary-background-color);
+            border: 1px solid color-mix(in srgb, var(--text-color) 14%, transparent);
+            border-radius: 14px;
+            padding: 18px 22px;
+            margin-bottom: 18px;
         }
-
-        [data-testid="stSidebar"] > div:first-child {
-            padding-top: 2rem;
+        .brand-pill {
+            display: inline-block;
+            background: color-mix(in srgb, var(--primary-color) 15%, transparent);
+            color: var(--primary-color);
+            border: 1px solid color-mix(in srgb, var(--primary-color) 35%, transparent);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 6px;
         }
-
-        /* ---------- INPUTS ---------- */
-        [data-testid="stTextInput"] {
-            max-width: 680px;
+        .dashboard-title {
+            margin: 0;
+            color: var(--text-color);
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.6px;
         }
-
-        .stTextInput input {
-            width: 100%;
-            min-height: 44px;
-            color: #263445 !important;
-            background: #FFFFFF !important;
-            border: 1px solid #C8D1DC !important;
-            border-radius: 8px !important;
-            font-size: 14px;
-        }
-
-        .stTextInput input::placeholder {
-            color: #667789 !important;
-            opacity: 1 !important;
-        }
-
-        .stTextInput input:focus {
-            border-color: #526B87 !important;
-            box-shadow: 0 0 0 1px #526B87 !important;
-        }
-
-        /* Labels and helper text need enough contrast too. */
-        [data-testid="stTextInput"] label,
-        [data-testid="stCheckbox"] label,
-        [data-testid="stCaptionContainer"] {
-            color: #536273 !important;
-        }
-
-        /* ---------- BUTTONS ---------- */
-        .stButton > button,
-        .stFormSubmitButton > button {
-            min-height: 40px;
-            color: #263445 !important;
-            background: #FFFFFF !important;
-            border: 1px solid #C8D1DC !important;
-            border-radius: 8px !important;
-            font-weight: 650 !important;
-            transition: background 0.2s ease, border-color 0.2s ease;
-        }
-
-        .stButton > button:hover,
-        .stFormSubmitButton > button:hover {
-            color: #24364A !important;
-            background: #E9EEF4 !important;
-            border-color: #8294A8 !important;
-        }
-
-        /* Primary actions use a calm, darker blue instead of a bright accent. */
-        .stButton > button[kind="primary"],
-        .stFormSubmitButton > button[kind="primary"] {
-            color: #FFFFFF !important;
-            background: #405873 !important;
-            border-color: #405873 !important;
-        }
-
-        .stButton > button[kind="primary"]:hover,
-        .stFormSubmitButton > button[kind="primary"]:hover {
-            color: #FFFFFF !important;
-            background: #30465F !important;
-            border-color: #30465F !important;
+        .dashboard-subtitle {
+            margin-top: 3px;
+            color: color-mix(in srgb, var(--text-color) 72%, transparent);
+            font-size: 13.5px;
         }
 
         /* ---------- METRICS ---------- */
         [data-testid="stMetric"] {
-            padding: 20px;
-            background: #FFFFFF;
-            border: 1px solid #DCE2E9;
+            padding: 16px 20px;
+            background: var(--secondary-background-color);
+            border: 1px solid color-mix(in srgb, var(--text-color) 14%, transparent);
             border-radius: 12px;
-            box-shadow: 0 2px 7px rgba(28, 43, 59, 0.035);
         }
-
         [data-testid="stMetricLabel"] {
-            color: #536273 !important;
             font-size: 13px;
             font-weight: 600;
         }
-
         [data-testid="stMetricValue"] {
-            color: #263445 !important;
             font-size: 28px;
-            font-weight: 750;
+            font-weight: 800;
         }
 
         /* ---------- LIST PANELS ---------- */
         [data-testid="stExpander"] {
-            margin-bottom: 12px;
-            overflow: hidden;
-            background: #FFFFFF;
-            border: 1px solid #DCE2E9;
+            margin-bottom: 14px;
+            background: var(--secondary-background-color);
+            border: 1px solid color-mix(in srgb, var(--text-color) 14%, transparent);
             border-radius: 12px;
         }
-
         [data-testid="stExpander"] summary {
-            color: #263445;
             font-weight: 650;
         }
-
         [data-testid="stCheckbox"] { padding-top: 5px; }
 
-        hr { border-color: #DCE2E9; }
-
-        /* ---------- DASHBOARD TEXT ---------- */
-        .brand-label {
-            margin-bottom: 8px;
-            color: #526B87;
-            font-size: 12px;
-            font-weight: 750;
-            letter-spacing: 1.3px;
-            text-transform: uppercase;
-        }
-
-        .dashboard-title {
-            margin-bottom: 5px;
-            color: #263445;
-            font-size: 33px;
-            font-weight: 800;
-            letter-spacing: -1.2px;
-        }
-
-        .dashboard-subtitle {
-            margin-bottom: 25px;
-            color: #536273;
-            font-size: 14px;
-        }
-
+        /* ---------- SECTION & TASK TEXT ---------- */
         .section-title {
-            margin-top: 15px;
-            margin-bottom: 5px;
-            color: #263445;
-            font-size: 20px;
+            margin-top: 12px;
+            margin-bottom: 2px;
+            color: var(--text-color);
+            font-size: 19px;
             font-weight: 750;
         }
-
         .section-subtitle {
-            margin-bottom: 18px;
-            color: #667789;
+            margin-bottom: 14px;
+            color: color-mix(in srgb, var(--text-color) 68%, transparent);
             font-size: 13px;
         }
-
         .task-title {
             padding-top: 7px;
-            color: #334456;
-            font-size: 14px;
-            font-weight: 650;
+            color: var(--text-color);
+            font-size: 14.5px;
+            font-weight: 600;
         }
-
         .completed-task {
-            color: #788695;
+            padding-top: 7px;
+            color: color-mix(in srgb, var(--text-color) 45%, transparent);
             text-decoration: line-through;
         }
-
         .empty-state {
-            padding: 35px 20px;
-            background: #FFFFFF;
-            border: 1px dashed #AEBAC7;
-            border-radius: 13px;
+            padding: 36px 20px;
+            background: var(--secondary-background-color);
+            border: 1px dashed color-mix(in srgb, var(--text-color) 28%, transparent);
+            border-radius: 14px;
             text-align: center;
         }
-
         .empty-state h3 {
-            margin-bottom: 7px;
-            color: #263445;
+            margin-bottom: 6px;
+            color: var(--text-color);
             font-size: 18px;
         }
-
         .empty-state p {
             margin-bottom: 0;
-            color: #536273;
-            font-size: 13px;
+            color: color-mix(in srgb, var(--text-color) 70%, transparent);
+            font-size: 13.5px;
         }
-
         .progress-label {
+            margin-top: 8px;
             margin-bottom: 5px;
-            color: #536273;
-            font-size: 12px;
-            font-weight: 650;
+            color: color-mix(in srgb, var(--text-color) 75%, transparent);
+            font-size: 12.5px;
+            font-weight: 600;
         }
 
         /* ---------- RESPONSIVE ---------- */
         @media (max-width: 768px) {
-            .main .block-container {
-                padding: 1.2rem 1rem 3rem;
-            }
-
-            [data-testid="stTextInput"] {
-                max-width: 100%;
-            }
-
-            .dashboard-title { font-size: 27px; }
-            [data-testid="stMetric"] { padding: 13px; }
+            .main .block-container { padding: 1rem 1rem 2.5rem; }
+            .dashboard-title { font-size: 22px; }
+            [data-testid="stMetric"] { padding: 12px 14px; }
             [data-testid="stMetricValue"] { font-size: 22px; }
         }
         </style>
@@ -258,66 +161,28 @@ def render_styles():
     )
 
 
-# ---------------------------------------------------------------------------
-# SHARED DISPLAY COMPONENTS
-# ---------------------------------------------------------------------------
-
 def render_header(user):
-    """Show the workspace heading and signed-in user's email."""
+    """Render a compact, unified dark-mode header with user info and Log Out."""
+    from auth import logout_user
+
     email = escape(user.get("email", "there"))
+    title_col, action_col = st.columns([5, 1.2], vertical_alignment="center")
 
-    st.markdown(
-        '<div class="brand-label">TEAM AMAZING GRACE</div>',
-        unsafe_allow_html=True,
-    )
-    st.markdown(
-        '<div class="dashboard-title">My Workspace</div>',
-        unsafe_allow_html=True,
-    )
-    st.markdown(
-        f'<div class="dashboard-subtitle">Welcome back, {email}. '
-        "Here's what's happening with your tasks.</div>",
-        unsafe_allow_html=True,
-    )
+    with title_col:
+        st.markdown(
+            f"""
+            <div class="hero-card">
+                <span class="brand-pill">✅ Team Amazing Grace • Stage 4</span>
+                <div class="dashboard-title">My Workspace</div>
+                <div class="dashboard-subtitle">Signed in as <strong>{email}</strong> — manage your lists and daily tasks.</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
-
-def render_empty_state():
-    """Show guidance when the user has not created any lists."""
-    st.markdown(
-        """
-        <div class="empty-state">
-            <h3>Nothing here yet</h3>
-            <p>Create your first list and start organising your work.</p>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-
-def render_statistics(items_by_list):
-    """Calculate and display task totals and overall completion."""
-    all_items = []
-
-    for items in items_by_list.values():
-        all_items.extend(items)
-
-    total = len(all_items)
-    completed = sum(item["is_done"] for item in all_items)
-    pending = total - completed
-    completion_rate = round(completed / total * 100) if total else 0
-
-    metric_columns = st.columns(3)
-
-    metric_columns[0].metric("Total Tasks", total)
-    metric_columns[1].metric("Completed", completed)
-    metric_columns[2].metric("Pending", pending)
-
-    st.markdown(
-        f'<div class="progress-label">Overall completion · '
-        f'{completion_rate}%</div>',
-        unsafe_allow_html=True,
-    )
-    st.progress(completion_rate / 100)
+    with action_col:
+        if st.button("Log Out", use_container_width=True):
+            logout_user()
 
 
 # ---------------------------------------------------------------------------
@@ -394,6 +259,10 @@ def render_task_editor(user, item):
         except Exception as error:
             st.error(f"Could not update task: {error}")
 
+    if cancel_clicked:
+        st.session_state.pop("editing_item", None)
+        st.rerun()
+
 
 def render_task_delete_confirmation(user, item_id):
     """Ask for confirmation before deleting a task."""
@@ -413,8 +282,7 @@ def render_task_delete_confirmation(user, item_id):
                 st.rerun()
             except Exception as error:
                 st.error(f"Could not delete task: {error}")
-            except Exception as error:
-                st.error(f"Could not delete task: {error}")
+         
 
     with no_col:
         if st.button(
@@ -596,20 +464,56 @@ def render_list(user, todo_list, items):
 # DASHBOARD ENTRY POINT
 # ---------------------------------------------------------------------------
 
+# ---------------------------------------------------------------------------
+# DASHBOARD ENTRY POINT
+# ---------------------------------------------------------------------------
+
+def render_empty_state():
+    """Show guidance when the user has not created any lists."""
+    st.markdown(
+        """
+        <div class="empty-state">
+            <h3>Nothing here yet</h3>
+            <p>Create your first list and start organising your work.</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def render_statistics(items_by_list):
+    """Calculate and display task totals and overall completion."""
+    all_items = [item for items in items_by_list.values() for item in items]
+
+    total = len(all_items)
+    completed = sum(item["is_done"] for item in all_items)
+    pending = total - completed
+    completion_rate = round(completed / total * 100) if total else 0
+
+    metric_columns = st.columns(3)
+    metric_columns[0].metric("Total Tasks", total)
+    metric_columns[1].metric("Completed", completed)
+    metric_columns[2].metric("Pending", pending)
+
+    st.markdown(
+        f'<div class="progress-label">Overall completion · '
+        f'{completion_rate}%</div>',
+        unsafe_allow_html=True,
+    )
+    st.progress(completion_rate / 100)
+
+
 def render_todo_dashboard(user: dict):
     """Render the complete dashboard for the authenticated user."""
     render_styles()
     render_header(user)
-    st.divider()
 
     try:
         lists = get_user_lists(user)
-
         items_by_list = {
             todo_list["id"]: get_list_items(user, todo_list["id"])
             for todo_list in lists
         }
-
     except Exception as error:
         st.error(f"Unable to load your workspace: {error}")
         return
