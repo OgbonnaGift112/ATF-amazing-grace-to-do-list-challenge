@@ -216,7 +216,7 @@ The application is intended for deployment on a publicly accessible HTTPS hostin
 
 **Hosting platform:** To be confirmed.
 
-**Live application URL:** To be added after successful deployment.
+**Live application URL:** https://atf-amazing-grace-to-do-list.streamlit.app
 
 The deployed application must remain accessible throughout the judging period.
 
