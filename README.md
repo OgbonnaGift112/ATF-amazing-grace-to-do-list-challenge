@@ -220,14 +220,10 @@ The application is intended for deployment on a publicly accessible HTTPS hostin
 
 The deployed application must remain accessible throughout the judging period.
 
-## 10. Project Deliverables
+## 10. Test account (Login Details)
 
-The team will provide the following deliverables:
-
-1. Public live application URL.
-2. Source code repository.
-3. Project documentation (README).
-4. Functional test account containing sample task lists with both completed and outstanding tasks.
+Username: user-test@gmail.com
+Password: 123456
 
 A short demonstration video may also be provided as an additional deliverable.
 
