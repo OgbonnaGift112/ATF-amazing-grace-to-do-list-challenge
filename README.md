@@ -158,8 +158,8 @@ Create a `.env` file in the project root directory.
 Add the following configuration:
 
 ```env
-SUPABASE_URL=https://rvwhmbmxpqryoehxbehp.supabase.co
-SUPABASE_KEY=sb_publishable_5VNHOVc_E-ckgokxCkdzJw_O16OLsJ-
+SUPABASE_URL=
+SUPABASE_KEY=
 ```
 
 Replace the placeholder values with the correct credentials provided by the project administrator.
