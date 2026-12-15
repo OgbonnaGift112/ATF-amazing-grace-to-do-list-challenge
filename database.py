@@ -93,7 +93,6 @@ def delete_list(user: Dict[str, Any], list_id: str) -> None:
     sb = _authed_client(session["access_token"])
     _verify_list_owner(sb, session["id"], list_id)
 
-    # Delete child items first in case ON DELETE CASCADE is not set in Postgres
     (
         sb.table("todo_items")
         .delete()
